@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Préparation filetage</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="theme-color" content="#1976d2">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <header>Préparation filetage</header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tablink active" id="ongletCalcul" onclick="ouvrirOnglet('calcul')">Calcul</button>
+      <button class="tablink" id="ongletListe" onclick="ouvrirOnglet('liste')">Tableau</button>
+    </div>
+
+    <div id="calcul" class="tabcontent" style="display:block;">
+      <label>Diamètre :</label>
+      <div class="choix">
+        <button id="btnStandard" class="actif" onclick="choisirMode('standard')">Standard</button>
+        <button id="btnLibre" onclick="choisirMode('libre')">Hors standard</button>
+      </div>
+
+      <div id="zoneStandard">
+        <label for="serie">Type de filetage :</label>
+        <select id="serie"></select>
+        <label for="taille">Taille et pas :</label>
+        <select id="taille"></select>
+      </div>
+
+      <div id="zoneLibre" style="display:none;">
+        <label for="profil">Type de filet :</label>
+        <select id="profil">
+          <option value="metrique">Métrique (60°)</option>
+          <option value="whitworth">Whitworth (55°)</option>
+        </select>
+        <label for="diametre">Diamètre du filetage (mm) :</label>
+        <input type="text" inputmode="decimal" autocomplete="off" id="diametre" placeholder="Ex: 23,5">
+        <label for="pas">Pas :</label>
+        <select id="pas"></select>
+        <div class="aide" id="aidePas"></div>
+      </div>
+
+      <button class="btn-principal" onclick="calculer()">Calculer</button>
+      <button class="btn-danger" onclick="resetForm()">Réinitialiser</button>
+      <button class="btn-danger" onclick="supprimerHistorique()">Supprimer historique</button>
+
+      <div class="result-card" id="result" onclick="ouvrirResult()"></div>
+
+      <h3>Historique :</h3>
+      <div class="history" id="history"></div>
+    </div>
+
+    <div id="liste" class="tabcontent">
+      <label for="serieListe">Type de filetage :</label>
+      <select id="serieListe"></select>
+      <div class="aide">Touchez une ligne pour voir le détail. Cotes en mm.</div>
+      <ul id="listeCartes" class="liste-cartes"></ul>
+    </div>
+  </div>
+
+  <div id="fullscreenResult" class="fullscreen-result">
+    <button class="close-btn" onclick="fermerResult()">×</button>
+    <div id="grandResultat" class="large"></div>
+    <div class="overlay" id="overlayInfo"></div>
+  </div>
+
+  <script src="js/filetages.js?v=1"></script>
+  <script src="js/script.js?v=1"></script>
+</body>
+</html>
