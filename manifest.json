@@ -1,6 +1,6 @@
 {
   "name": "Préparation filetage et taraudage",
-  "short_name": "Prépa filetage",
+  "short_name": "Taraudage",
   "description": "Diamètre de l'axe à fileter et perçage avant taraudage, en métrique et en Whitworth.",
   "start_url": "./index.html",
   "display": "standalone",
